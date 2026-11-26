@@ -1,0 +1,9 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dump database asli (berisi data pribadi) — pakai database/schema.sql dan seed.sql
+*.sql
+!database/*.sql
