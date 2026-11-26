@@ -126,15 +126,16 @@ Pengujian awal dilakukan lewat *think-aloud usability testing*. Hasilnya, tampil
 
 ## Catatan & Keterbatasan
 
-Proyek ini masih prototipe. Hal yang perlu diperbaiki sebelum dipakai secara nyata:
+Proyek ini merupakan prototipe berbasis CodeIgniter 3 (`Volunteerweb` & `Volunteerapi`). Beberapa validasi inti sudah diperbaiki, namun hal-hal berikut masih menjadi catatan sebelum dipakai di lingkungan produksi:
 
-- Sesi login disimpan di `localStorage` dan endpoint mempercayai `user_id` dari klien. Perlu diganti dengan session PHP dan pengecekan peran di server.
-- `update_status.php` belum memeriksa bahwa EO yang mengubah status adalah pemilik event tersebut.
-- `apply_event.php` belum memeriksa kuota dan belum mengurangi `available_slots`.
-- Unggahan gambar belum divalidasi tipe dan ukuran filenya.
-- `login_api.php` masih menerima password plaintext untuk akun lama (fallback *legacy*).
-- `config/db.php` memakai kredensial default XAMPP; jangan dipakai di server produksi.
+- **Autentikasi & Otorisasi API:** Sesi login frontend sudah menggunakan PHP Session, namun endpoint REST API (`Volunteerapi`) masih menerima `user_id` dari klien tanpa token autentikasi dan belum memverifikasi kepemilikan event saat EO mengubah status/absensi peserta.
+- **Validasi Unggahan Gambar:** Belum ada pembatasan tipe file (ekstensi) maupun ukuran maksimal file saat mengunggah gambar.
+- **Keamanan Password:** Penyimpanan dan pengecekan password pengguna masih menggunakan *plaintext* (belum memakai `password_hash()` / `password_verify()`).
+- **Konfigurasi Database:** Masih menggunakan kredensial default pengembangan lokal XAMPP (`root` tanpa password); wajib diganti sebelum deployment ke server produksi.
 
+### Perbaikan yang Sudah Diterapkan
+- **Validasi Kuota Pendaftaran (`max_quota`):** Endpoint pendaftaran (`Event/register`) sudah memeriksa jumlah peserta terdaftar terhadap `max_quota`, memblokir pendaftaran ganda serta self-join oleh organizer pemilik event, dan meneruskan notifikasi error ke antarmuka web.
+  
 ## Tim
 
 Dikembangkan oleh mahasiswa Computer Science, Binus University:
